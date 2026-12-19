@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Your Name â€” Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fb;
+      --card: #fff;
+      --text: #20243a;
+      --muted: #737990;
+      --accent: #6258df;
+      --border: #e6e8f0;
+      --shadow: 0 24px 70px rgba(44, 49, 91, .13);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #11131d;
+      --card: #1c1f2d;
+      --text: #f3f3fa;
+      --muted: #a5a9bd;
+      --accent: #aaa4ff;
+      --border: #343747;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background: radial-gradient(ellipse at 15% 15%, #c9c5ff66, transparent 38%),
+                  radial-gradient(ellipse at 85% 85%, #a9e4e455, transparent 38%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .2s, color .2s;
+    }
+    .card {
+      width: min(100%, 440px);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .label { color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    button {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: transparent;
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar {
+      width: 72px; height: 72px; margin-bottom: 20px;
+      display: grid; place-items: center;
+      border-radius: 22px;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--card));
+      font-size: 1.5rem; font-weight: 800;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.6rem); letter-spacing: -.055em; }
+    .role { margin: 8px 0 26px; color: var(--accent); font-weight: 650; }
+    h2 { margin: 0 0 12px; color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: .87rem; font-weight: 600; }
+    @media (max-width: 420px) { .card { padding: 24px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="profile-name">
+    <div class="top">
+      <span class="label">Personal profile</span>
+      <button id="theme-toggle" type="button" aria-pressed="false">ðŸŒ™ Dark mode</button>
+    </div>
+    <div class="avatar" aria-hidden="true">YN</div>
+    <h1 id="profile-name">Your Name</h1>
+    <p class="role">Your Role Goes Here</p>
+    <h2>Technical skills</h2>
+    <div class="skills" aria-label="Technical skills">
+      <span class="skill">Skill One</span>
+      <span class="skill">Skill Two</span>
+      <span class="skill">Skill Three</span>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    toggle.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      toggle.textContent = dark ? 'â˜€ï¸ Light mode' : 'ðŸŒ™ Dark mode';
+      toggle.setAttribute('aria-pressed', String(dark));
+      themeColor.content = dark ? '#11131d' : '#f4f6fb';
+    });
+  </script>
+</body>
+</html>
+
